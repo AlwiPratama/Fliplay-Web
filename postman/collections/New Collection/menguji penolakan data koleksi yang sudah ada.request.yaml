@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/users/1/collection
+method: POST
+body:
+  type: json
+  content: "{\r\n  \"media_id\": 7\r\n}"
+order: 9000

@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/media
+method: POST
+body:
+  type: json
+  content: "{\r\n  \"title\": \"\"\r\n}"
+scripts:
+  - type: afterResponse
+    code: ""
+    language: text/javascript
+order: 5000

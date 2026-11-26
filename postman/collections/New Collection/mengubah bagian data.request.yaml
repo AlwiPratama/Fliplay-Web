@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/media/13
+method: PATCH
+body:
+  type: json
+  content: "{\r\n  \"rating\": 8.5\r\n}"
+order: 7000
