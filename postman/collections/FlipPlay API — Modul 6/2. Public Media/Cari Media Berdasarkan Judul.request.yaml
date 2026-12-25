@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8000/api/media?title=One
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  title: One
+auth:
+  type: noauth
+order: 2000

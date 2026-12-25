@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8000/api/users/1/collection
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "media_id": 1
+    }
+order: 2000

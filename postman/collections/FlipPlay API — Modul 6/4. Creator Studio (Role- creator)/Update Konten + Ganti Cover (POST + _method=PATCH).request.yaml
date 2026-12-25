@@ -1,0 +1,26 @@
+$kind: http-request
+url: http://localhost:8000/api/creator/media/1
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: formdata
+  content:
+    - type: text
+      key: _method
+      value: PATCH
+      disabled: false
+    - type: text
+      key: rating
+      value: "9.0"
+      disabled: false
+    - type: text
+      key: status
+      value: Tamat
+      disabled: false
+    - type: file
+      key: file_path
+      src:
+        - /C:/Users/AlwiPratama/OneDrive/Pictures/Screenshots/Screenshot 2026-11-24 052256.png
+      disabled: false
+order: 5000

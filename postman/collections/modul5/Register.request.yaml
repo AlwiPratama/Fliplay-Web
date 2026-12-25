@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/auth/register
+method: POST
+body:
+  type: json
+  content: '{ "name": "King Alwi", "email": "kingalwi@contoh.com", "password": "password123", "role": "creator" }'
+order: 1000

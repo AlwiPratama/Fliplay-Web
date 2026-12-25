@@ -1,0 +1,59 @@
+$kind: http-request
+url: http://localhost:8000/api/creator/media
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: formdata
+  content:
+    - type: text
+      key: type
+      value: Anime
+      disabled: false
+    - type: text
+      key: title
+      value: Jujutsu Kaisen
+      disabled: false
+    - type: text
+      key: genres[]
+      value: Action
+      disabled: false
+    - type: text
+      key: genres[]
+      value: Fantasy
+      disabled: false
+    - type: text
+      key: rating
+      value: "8.7"
+      disabled: false
+    - type: text
+      key: year
+      value: "2020"
+      disabled: false
+    - type: text
+      key: status
+      value: Tayang
+      disabled: false
+    - type: text
+      key: length
+      value: "47"
+      disabled: false
+    - type: text
+      key: summary
+      value: Yuji Itadori bergabung dengan sekolah penyihir jujutsu untuk melawan kutukan.
+      disabled: false
+    - type: file
+      key: file_path
+      src:
+        - ""
+        - /C:/Users/AlwiPratama/OneDrive/Pictures/Screenshots/Screenshot 2026-11-17 004843.png
+      disabled: false
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 201) {
+        const json = pm.response.json();
+        if (json.data && json.data.id) pm.collectionVariables.set('media_id', String(json.data.id));
+      }
+    language: text/javascript
+order: 2000

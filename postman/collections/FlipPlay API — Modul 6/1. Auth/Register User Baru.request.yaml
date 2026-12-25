@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8000/api/auth/register
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Citra",
+      "email": "citra@example.com",
+      "password": "password123"
+    }
+auth:
+  type: noauth
+order: 1000

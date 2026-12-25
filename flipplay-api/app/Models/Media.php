@@ -9,7 +9,7 @@ class Media extends Model
     protected $table = 'media';
 
     protected $fillable = [
-        'type', 'title', 'genres', 'rating', 'year', 'status', 'summary', 'length',
+        'type', 'title', 'genres', 'rating', 'year', 'status', 'summary', 'length', 'file_path',
     ];
 
     protected $casts = [

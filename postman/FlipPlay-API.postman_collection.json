@@ -1,0 +1,419 @@
+{
+  "info": {
+    "_postman_id": "a9c8e120-7f3d-4c8b-9a21-flipplay-mod6",
+    "name": "FlipPlay API — Modul 6",
+    "description": "Postman Collection lengkap untuk pengujian FlipPlay REST API (Auth JWT, Public Media, User Collection, Creator Studio CRUD, dan File Upload).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    },
+    {
+      "key": "media_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register User Baru",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Citra\",\n  \"email\": \"citra@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login Creator (Auto-save Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.token) pm.collectionVariables.set('token', json.token);",
+                  "  if (json.user && json.user.id) pm.collectionVariables.set('user_id', String(json.user.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alwi@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login User Biasa (Auto-save Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.token) pm.collectionVariables.set('token', json.token);",
+                  "  if (json.user && json.user.id) pm.collectionVariables.set('user_id', String(json.user.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Profil Aktif (Protected)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Get Profil Tanpa Token (Uji 401)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Logout (Protected)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Public Media",
+      "item": [
+        {
+          "name": "Daftar Media (Paginated)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/media?page=1",
+              "host": ["{{base_url}}"],
+              "path": ["media"],
+              "query": [
+                { "key": "page", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cari Media Berdasarkan Judul",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/media?title=Frieren",
+              "host": ["{{base_url}}"],
+              "path": ["media"],
+              "query": [
+                { "key": "title", "value": "Frieren" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Media",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["media", "{{media_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Koleksi User (Protected)",
+      "item": [
+        {
+          "name": "Lihat Koleksi User",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/collection",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "collection"]
+            }
+          }
+        },
+        {
+          "name": "Tambah Media ke Koleksi",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/collection",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "collection"]
+            }
+          }
+        },
+        {
+          "name": "Hapus Media dari Koleksi",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/collection/1",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "collection", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Creator Studio (Role: creator)",
+      "item": [
+        {
+          "name": "Daftar Media Creator Studio (Uji 200 Creator / 403 User)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/creator/media?page=1",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media"],
+              "query": [
+                { "key": "page", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Konten + Upload Cover (FormData)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.id) pm.collectionVariables.set('media_id', String(json.data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "type", "value": "Anime", "type": "text" },
+                { "key": "title", "value": "Jujutsu Kaisen", "type": "text" },
+                { "key": "genres[]", "value": "Action", "type": "text" },
+                { "key": "genres[]", "value": "Fantasy", "type": "text" },
+                { "key": "rating", "value": "8.7", "type": "text" },
+                { "key": "year", "value": "2020", "type": "text" },
+                { "key": "status", "value": "Tayang", "type": "text" },
+                { "key": "length", "value": "47", "type": "text" },
+                { "key": "summary", "value": "Yuji Itadori bergabung dengan sekolah penyihir jujutsu untuk melawan kutukan.", "type": "text" },
+                { "key": "file_path", "type": "file", "src": "" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media"]
+            }
+          }
+        },
+        {
+          "name": "Uji Validasi Tambah Konten (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"rating\": 99\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media"]
+            }
+          }
+        },
+        {
+          "name": "Detail Media Creator Studio",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/creator/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media", "{{media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Konten + Ganti Cover (POST + _method=PATCH)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PATCH", "type": "text" },
+                { "key": "rating", "value": "9.0", "type": "text" },
+                { "key": "status", "value": "Tamat", "type": "text" },
+                { "key": "file_path", "type": "file", "src": "" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/creator/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media", "{{media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Hapus Konten Creator Studio",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/creator/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media", "{{media_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

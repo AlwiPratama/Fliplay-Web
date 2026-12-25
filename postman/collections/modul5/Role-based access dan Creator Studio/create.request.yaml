@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/creator/media
+method: POST
+body:
+  type: json
+  content: '{ "type": "Anime", "title": "Steins;Gate", "genres": ["Sci-Fi", "Drama"], "rating": 9.0, "year": 2011, "status": "Tamat", "summary": "Kisah mesin waktu.", "length": 24 }'
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0mak}}"
+order: 3000

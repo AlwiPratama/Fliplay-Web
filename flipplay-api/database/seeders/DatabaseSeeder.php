@@ -11,8 +11,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create(['name' => 'Alwi', 'email' => 'alwi@example.com', 'password' => Hash::make('password')]);
-        User::create(['name' => 'Budi', 'email' => 'budi@example.com', 'password' => Hash::make('password')]);
+        User::create(['name' => 'Alwi', 'email' => 'alwi@example.com', 'password' => Hash::make('password'), 'role' => 'creator']);
+        User::create(['name' => 'Budi', 'email' => 'budi@example.com', 'password' => Hash::make('password'), 'role' => 'user']);
 
         $media = [
             ['Anime', 'Fullmetal Alchemist: Brotherhood', ['Action', 'Adventure'], 9.1, 2009, 'Tamat', 'Dua bersaudara mencari cara mengembalikan tubuh mereka setelah eksperimen alkimia yang gagal.', 64],

@@ -1,0 +1,57 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/creator/media
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: type
+      value: Anime
+      description: ""
+      disabled: false
+    - type: text
+      key: title
+      value: Clannad
+      description: ""
+      disabled: false
+    - type: text
+      key: genres[]
+      value: Drama
+      description: ""
+      disabled: false
+    - type: text
+      key: genres[]
+      value: Romance
+      description: ""
+      disabled: false
+    - type: text
+      key: rating
+      value: "8.9"
+      description: ""
+      disabled: false
+    - type: text
+      key: year
+      value: "2007"
+      description: ""
+      disabled: false
+    - type: text
+      key: status
+      value: Tamat
+      description: ""
+      disabled: false
+    - type: text
+      key: length
+      value: "23"
+      description: ""
+      disabled: false
+    - type: file
+      key: file_path
+      src:
+        - /C:/Users/AlwiPratama/OneDrive/Pictures/Screenshots/Screenshot 2026-11-24 065340.png
+      description: ""
+      disabled: false
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0mak}}"
+order: 1000

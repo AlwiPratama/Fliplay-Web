@@ -1,0 +1,9 @@
+$kind: http-request
+name: Daftar Media Creator Studio (Uji 200 Creator / 403 User)
+url: http://localhost:8000/api/creator/media?page=1
+method: POST
+headers:
+  Accept: application/json
+queryParams:
+  page: "1"
+order: 1000

@@ -26,6 +26,7 @@ class StoreMediaRequest extends FormRequest
             'status' => [$required, Rule::in(['Tamat', 'Tayang', 'Hiatus'])],
             'summary' => ['nullable', 'string'],
             'length' => [$required, 'integer', 'min:0'],
+            'file_path' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -39,6 +40,9 @@ class StoreMediaRequest extends FormRequest
             'genres.required' => 'Genre wajib diisi',
             'rating.between' => 'Rating harus antara 0 sampai 10',
             'status.in' => 'Status harus Tamat, Tayang, atau Hiatus',
+            'file_path.image' => 'File harus berupa gambar',
+            'file_path.mimes' => 'Tipe file harus jpg, jpeg, png, atau webp',
+            'file_path.max' => 'Ukuran file maksimal 2 MB',
         ];
     }
 }

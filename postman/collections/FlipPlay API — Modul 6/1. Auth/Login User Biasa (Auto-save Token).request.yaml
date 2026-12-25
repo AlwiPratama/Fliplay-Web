@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:8000/api/auth/login
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "budi@example.com",
+      "password": "password"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+        const json = pm.response.json();
+        if (json.token) pm.collectionVariables.set('token', json.token);
+        if (json.user && json.user.id) pm.collectionVariables.set('user_id', String(json.user.id));
+      }
+    language: text/javascript
+order: 3000

@@ -19,6 +19,9 @@ class MediaResource extends JsonResource
             'status' => $this->status,
             'summary' => $this->summary,
             'length' => $this->length,
+            'file_path' => $this->file_path,
+            // [POIN 4 - FILE UPLOAD: URL publik file gambar yang siap dipakai frontend]
+            'file_url' => $this->file_path ? asset('storage/'.$this->file_path) : null,
             'users' => UserResource::collection($this->whenLoaded('users')),
         ];
     }

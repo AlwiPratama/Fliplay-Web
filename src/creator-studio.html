@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FlipPlay Creator Studio: tambah, ubah, hapus konten dan unggah cover media." />
+    <title>Creator Studio — FlipPlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./output.css" />
+    <style>
+      .site-x { padding-inline: clamp(20px, 4vw, 72px); }
+      .clamp-1, .clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+      .clamp-1 { -webkit-line-clamp: 1; line-clamp: 1; }
+      .clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-page font-['DM_Sans'] text-main antialiased">
+    <header class="sticky top-0 z-30 border-b border-line bg-page/95 backdrop-blur">
+      <nav class="flex w-full items-center justify-between gap-4 py-4 site-x" aria-label="Navigasi utama">
+        <a href="./index.html" class="flex items-center gap-2.5" aria-label="FlipPlay, beranda">
+          <span class="grid size-9 place-items-center rounded-xl bg-accent font-['Space_Grotesk'] text-lg font-bold text-on-accent" aria-hidden="true">f.</span>
+          <span class="font-['Space_Grotesk'] text-xl font-bold tracking-tight">flipplay<span class="text-accent">.</span></span>
+        </a>
+
+        <div class="hidden items-center gap-7 text-sm text-muted md:flex">
+          <a href="./index.html" class="hover:text-main">Katalog</a>
+          <a href="./vibe-grid.html" class="hover:text-main">Vibe Grid</a>
+          <a
+            id="creator-studio-menu"
+            data-creator-only
+            href="./creator-studio.html"
+            class="is-hidden hidden inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 font-bold text-on-accent"
+          >
+            ✦ Creator Studio
+          </a>
+        </div>
+
+        <div data-auth-only class="is-hidden hidden items-center gap-3 sm:flex">
+          <div class="flex items-center gap-2 rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs">
+            <span data-user-name class="font-semibold text-main">Creator</span>
+            <span data-user-role class="rounded-full bg-chip px-2 py-0.5 font-bold uppercase tracking-wider text-accent">creator</span>
+          </div>
+          <button
+            data-logout-btn
+            type="button"
+            class="rounded-full border border-coral/60 px-4 py-1.5 text-xs font-semibold text-coral hover:bg-coral hover:text-on-accent disabled:opacity-60"
+          >
+            Logout
+          </button>
+        </div>
+
+        <button
+          id="menu-toggle"
+          class="grid size-10 place-items-center rounded-full border border-line text-main sm:hidden"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </nav>
+
+      <div id="mobile-menu" class="hidden border-t border-line py-4 site-x sm:hidden">
+        <div class="flex flex-col gap-3 text-sm text-muted">
+          <a href="./index.html">Katalog</a>
+          <a href="./vibe-grid.html">Vibe Grid</a>
+          <a data-creator-only href="./creator-studio.html" class="is-hidden hidden font-semibold text-accent">✦ Creator Studio</a>
+          <div data-auth-only class="is-hidden border-t border-line pt-3">
+            <button data-logout-btn type="button" class="rounded-full border border-coral/60 px-4 py-2 text-xs font-semibold text-coral">Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="py-8 sm:py-12 site-x">
+      <!-- Panel 403 Forbidden (muncul jika backend menolak akses tanpa membuat halaman crash) -->
+      <section id="forbidden-panel" class="mx-auto hidden max-w-xl rounded-3xl border border-coral bg-panel p-8 text-center" role="alert">
+        <p class="text-xs font-bold tracking-[0.22em] text-coral">HTTP 403 FORBIDDEN</p>
+        <h1 class="mt-2 font-['Space_Grotesk'] text-3xl font-semibold">Akses Ditolak</h1>
+        <p id="forbidden-message" class="mt-3 text-sm leading-6 text-muted">
+          Role akun kamu tidak memiliki izin untuk mengakses Creator Studio.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="./index.html" class="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-on-accent">Kembali ke Katalog</a>
+          <a href="./login.html" class="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-main hover:border-accent">Login Akun Creator</a>
+        </div>
+      </section>
+
+      <!-- Workspace Creator Studio -->
+      <div id="studio-workspace" class="hidden">
+        <div class="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-bold tracking-[0.22em] text-accent">ROLE: CREATOR</p>
+            <h1 class="mt-1.5 font-['Space_Grotesk'] text-3xl font-semibold tracking-tight sm:text-4xl">
+              Creator Studio
+            </h1>
+            <p class="mt-2 text-sm text-muted">
+              Kelola katalog FlipPlay: tambah konten baru, unggah gambar cover (FormData), perbarui detail, atau hapus konten.
+            </p>
+          </div>
+          <a
+            href="./index.html"
+            class="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-xs font-semibold text-main hover:border-accent"
+          >
+            ← Lihat Halaman Utama
+          </a>
+        </div>
+
+        <!-- Global Status Banner -->
+        <div id="studio-banner" class="mt-6 hidden rounded-2xl border px-4 py-3.5 text-sm font-medium" role="status" aria-live="polite"></div>
+
+        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-start">
+          <!-- Form Tambah / Edit Konten -->
+          <section class="rounded-3xl border border-line bg-panel p-6">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p id="form-mode-badge" class="text-xs font-bold tracking-[0.2em] text-accent">TAMBAH KONTEN BARU</p>
+                <h2 id="form-heading" class="mt-1 font-['Space_Grotesk'] text-xl font-semibold">Publikasikan Media</h2>
+              </div>
+              <button
+                id="cancel-edit-btn"
+                type="button"
+                class="hidden rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-muted hover:border-coral hover:text-coral"
+              >
+                Batal Edit
+              </button>
+            </div>
+
+            <div id="form-general-error" class="mt-4 hidden rounded-xl border border-coral bg-field px-3.5 py-2.5 text-xs text-coral" role="alert"></div>
+
+            <form id="media-form" class="mt-5 space-y-4" novalidate>
+              <div>
+                <label for="title" class="mb-1.5 block text-xs font-semibold text-main">Judul Konten *</label>
+                <input
+                  id="title"
+                  name="title"
+                  type="text"
+                  placeholder="Contoh: Jujutsu Kaisen"
+                  class="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-sm text-main outline-none placeholder:text-subtle focus:border-accent"
+                />
+                <p id="error-title" class="mt-1 hidden text-xs text-coral"></p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="type" class="mb-1.5 block text-xs font-semibold text-main">Jenis Media *</label>
+                  <select
+                    id="type"
+                    name="type"
+                    class="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-sm text-main outline-none focus:border-accent"
+                  >
+                    <option value="">-- Pilih Jenis --</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Manga">Manga</option>
+                    <option value="Light Novel">Light Novel</option>
+                  </select>
+                  <p id="error-type" class="mt-1 hidden text-xs text-coral"></p>
+                </div>
+
+                <div>
+                  <label for="status" class="mb-1.5 block text-xs font-semibold text-main">Status *</label>
+                  <select
+                    id="status"
+                    name="status"
+                    class="w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-sm text-main outline-none focus:border-accent"
+                  >
+                    <option value="">-- Pilih Status --</option>
+                    <option value="Tayang">Tayang</option>
+                    <option value="Tamat">Tamat</option>
+                    <option value="Hiatus">Hiatus</option>
+                  </select>
+                  <p id="error-status" class="mt-1 hidden text-xs text-coral"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label for="rating" class="mb-1.5 block text-xs font-semibold text-main">Rating (0–10) *</label>
+                  <input
+                    id="rating"
+                    name="rating"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="10"
+                    placeholder="8.8"
+                    class="w-full rounded-xl border border-line bg-field px-3 py-2.5 text-sm text-main outline-none placeholder:text-subtle focus:border-accent"
+                  />
+                  <p id="error-rating" class="mt-1 hidden text-xs text-coral"></p>
+                </div>
+
+                <div>
+                  <label for="year" class="mb-1.5 block text-xs font-semibold text-main">Tahun *</label>
+                  <input
+                    id="year"
+                    name="year"
+                    type="number"
+                    min="1900"
+                    max="2100"
+                    placeholder="2024"
+                    class="w-full rounded-xl border border-line bg-field px-3 py-2.5 text-sm text-main outline-none placeholder:text-subtle focus:border-accent"
+                  />
+                  <p id="error-year" class="mt-1 hidden text-xs text-coral"></p>
+                </div>
+
+                <div>
+                  <label for="length" class="mb-1.5 block text-xs font-semibold text-main">Ep / Ch *</label>
+                  <input
+                    id="length"
+                    name="length"
+                    type="number"
+                    min="0"
+                    placeholder="24"
+                    class="w-full rounded-xl border border-line bg-field px-3 py-2.5 text-sm text-main outline-none placeholder:text-subtle focus:border-accent"
+                  />
+                  <p id="error-length" class="mt-1 hidden text-xs text-coral"></p>
+                </div>
+              </div>
+
+              <div>
+                <span class="mb-1.5 block text-xs font-semibold text-main">Genre * (pilih minimal 1)</span>
+                <div id="genre-checkboxes" class="flex flex-wrap gap-2">
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-field px-3 py-1 text-xs text-muted hover:border-accent">
+                    <input type="checkbox" value="Action" class="genre-cb accent-[#d7f36a]" /> Action
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-field px-3 py-1 text-xs text-muted hover:border-accent">
+                    <input type="checkbox" value="Adventure" class="genre-cb accent-[#d7f36a]" /> Adventure
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-field px-3 py-1 text-xs text-muted hover:border-accent">
+                    <input type="checkbox" value="Comedy" class="genre-cb accent-[#d7f36a]" /> Comedy
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-field px-3 py-1 text-xs text-muted hover:border-accent">
+                    <input type="checkbox" value="Drama" class="genre-cb accent-[#d7f36a]" /> Drama
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-field px-3 py-1 text-xs text-muted hover:border-accent">
+                    <input type="checkbox" value="Fantasy" class="genre-cb accent-[#d7f36a]" /> Fantasy
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-field px-3 py-1 text-xs text-muted hover:border-accent">
+                    <input type="checkbox" value="Romance" class="genre-cb accent-[#d7f36a]" /> Romance
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-field px-3 py-1 text-xs text-muted hover:border-accent">
+                    <input type="checkbox" value="Sci-Fi" class="genre-cb accent-[#d7f36a]" /> Sci-Fi
+                  </label>
+                  <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-field px-3 py-1 text-xs text-muted hover:border-accent">
+                    <input type="checkbox" value="Sports" class="genre-cb accent-[#d7f36a]" /> Sports
+                  </label>
+                </div>
+                <input
+                  id="custom-genres"
+                  type="text"
+                  placeholder="Genre tambahan (opsional, pisahkan koma: Mystery, Slice of Life)"
+                  class="mt-2 w-full rounded-xl border border-line bg-field px-3.5 py-2 text-xs text-main outline-none placeholder:text-subtle focus:border-accent"
+                />
+                <p id="error-genres" class="mt-1 hidden text-xs text-coral"></p>
+              </div>
+
+              <div>
+                <label for="summary" class="mb-1.5 block text-xs font-semibold text-main">Sinopsis</label>
+                <textarea
+                  id="summary"
+                  name="summary"
+                  rows="3"
+                  placeholder="Ringkasan singkat cerita..."
+                  class="w-full resize-y rounded-xl border border-line bg-field px-3.5 py-2.5 text-sm text-main outline-none placeholder:text-subtle focus:border-accent"
+                ></textarea>
+                <p id="error-summary" class="mt-1 hidden text-xs text-coral"></p>
+              </div>
+
+              <div>
+                <label for="file_path" class="mb-1.5 block text-xs font-semibold text-main">
+                  Upload Cover / Poster (JPG, PNG, WEBP · maks 2 MB)
+                </label>
+                <input
+                  id="file_path"
+                  name="file_path"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  class="w-full rounded-xl border border-line bg-field px-3 py-2 text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-accent file:px-3.5 file:py-1.5 file:text-xs file:font-bold file:text-on-accent"
+                />
+                <p id="file-helper" class="mt-1 text-[11px] text-subtle">
+                  File dikirim menggunakan FormData dan disimpan di Laravel Storage.
+                </p>
+                <p id="error-file_path" class="mt-1 hidden text-xs text-coral"></p>
+
+                <!-- Preview Cover -->
+                <div id="cover-preview-wrap" class="mt-3 hidden items-center gap-3 rounded-xl border border-line bg-field p-2.5">
+                  <img id="cover-preview" src="" alt="Preview cover" class="h-16 w-12 rounded-lg object-cover" />
+                  <div class="min-w-0 flex-1 text-xs">
+                    <p id="cover-preview-label" class="truncate font-semibold text-main"></p>
+                    <a id="cover-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-accent hover:underline">Buka URL gambar saat ini ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                id="submit-media-btn"
+                type="submit"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-bold text-on-accent transition disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Simpan Konten
+              </button>
+            </form>
+          </section>
+
+          <!-- Daftar Konten Creator Studio -->
+          <section class="min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-['Space_Grotesk'] text-xl font-semibold">Daftar Konten FlipPlay</h2>
+                <p id="studio-count" class="mt-1 text-xs text-muted"></p>
+              </div>
+              <button
+                id="refresh-list-btn"
+                type="button"
+                class="rounded-full border border-line bg-panel px-4 py-2 text-xs font-semibold text-main hover:border-accent"
+              >
+                ↻ Muat Ulang
+              </button>
+            </div>
+
+            <!-- Loading List -->
+            <div id="studio-loading" class="mt-4 hidden rounded-2xl border border-line bg-panel p-8 text-center" role="status">
+              <div class="mx-auto size-8 animate-spin rounded-full border-2 border-line border-t-accent"></div>
+              <p class="mt-3 text-sm text-muted">Memuat daftar konten Creator Studio...</p>
+            </div>
+
+            <!-- Error List -->
+            <div id="studio-error" class="mt-4 hidden rounded-2xl border border-coral bg-panel p-6" role="alert">
+              <p id="studio-error-text" class="text-sm text-coral"></p>
+              <button id="studio-retry-btn" type="button" class="mt-3 rounded-full bg-accent px-4 py-2 text-xs font-bold text-on-accent">
+                Coba Lagi
+              </button>
+            </div>
+
+            <!-- List Container -->
+            <div id="studio-list" class="mt-4 space-y-3"></div>
+
+            <!-- Pagination -->
+            <div id="studio-pagination" class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-12 border-t border-line py-8 site-x">
+      <div class="flex flex-col gap-3 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 FlipPlay Creator Studio</p>
+        <p>Muhammad Alwi Pratama - 202410370110266</p>
+      </div>
+    </footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/nav.js"></script>
+    <script src="./js/creator-studio.js"></script>
+  </body>
+</html>

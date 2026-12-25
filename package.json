@@ -1,4 +1,11 @@
 {
+  "name": "flipplay",
+  "version": "1.0.0",
+  "description": "FlipPlay Web App & Laravel REST API Integration (Modul 6)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/main.css -o ./src/output.css",
+    "watch:css": "tailwindcss -i ./src/main.css -o ./src/output.css --watch"
+  },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "tailwindcss": "^4.3.3"

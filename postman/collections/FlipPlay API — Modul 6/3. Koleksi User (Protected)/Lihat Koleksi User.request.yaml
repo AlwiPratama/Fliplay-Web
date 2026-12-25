@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8000/api/users/1/collection
+method: GET
+headers:
+  Accept: application/json
+order: 1000

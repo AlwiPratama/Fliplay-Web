@@ -1,0 +1,13 @@
+$kind: collection
+description: Postman Collection lengkap untuk pengujian FlipPlay REST API (Auth JWT, Public Media, User Collection, Creator Studio CRUD, dan File Upload).
+variables:
+  base_url: http://localhost:8000/api
+  token: ""
+  user_id: "1"
+  media_id: "1"
+auth:
+  - id: 89961dc9-6dcb-4a29-a37d-c48d302cc58e
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"
